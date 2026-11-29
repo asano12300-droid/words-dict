@@ -52,7 +52,7 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
       - name: Build Ubuntu binary with PyInstaller
-        run: pyinstaller --onefile main.py --add-data "Scripts;Scripts" --add-data "Datas;Datas"
+        run: pyinstaller --onefile main.py --add-data "Scripts:Scripts" --add-data "Datas:Datas"
 
       - name: Upload Ubuntu binary artifact
         uses: actions/upload-artifact@v4
