@@ -30,7 +30,7 @@ jobs:
       - name: Upload Windows EXE artifact
         uses: actions/upload-artifact@v4
         with:
-          name: windows
+          name: app-windows-exe
           path: dist/main.exe
 
   build-ubuntu:
@@ -57,5 +57,5 @@ jobs:
       - name: Upload Ubuntu binary artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ubuntu
+          name: app-ubuntu-bin
           path: dist/main
