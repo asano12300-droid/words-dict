@@ -14,43 +14,38 @@ def create_words(grade: str):
     creatingDate = today.strftime("%Y/%m/%d %H:%M:%S")
 
     file_url = f"{directory}/{grade}.json"
-    if grade == "2q":
+    if grade == "1q":
+        data = grades.grade_1()
+    elif grade == "pre1q":
+        data = grades.grade_pre1()
+    elif grade == "2q":
         data = grades.grade_2()
     elif grade == "pre2q":
         data = grades.grade_pre2()
     elif grade == "all":
-        data1 = grades.grade_2()
-        words1 = data1['words']
-        data2 = grades.grade_pre2()
-        words2 = data2['words']
-        data3 = {}
-        for word, meaning in words1.items():
-            if word in words2.items():
-                data3[word] = meaning
-            else:
-                data3[word] = meaning
+        words1 = grades.grade_1()['words']
+        words2 = grades.grade_pre1()['words']
+        words3 = grades.grade_2()['words']
+        words4 = grades.grade_pre2()['words']
 
-        for word, meaning in words2.items():
-            if word in words1.items():
-                continue
-            else:
-                data3[word] = meaning
+        # 重複を排除してすべての級の単語を統合（後の辞書が優先される）
+        merged_words = words4 | words3 | words2 | words1
+
         data = {
             "creatingDate": creatingDate,
             "updatingDate": creatingDate,
-            "words": data3
+            "words": merged_words
         }
-    
     else:
         return
+
     with open(file_url, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
-            
+
 def add_words(grade: str, new_word: str, new_meaning: str):
     file_url = f"{directory}/{grade}.json"
     with open(file_url, "r", encoding="utf-8") as f:
         data = json.load(f)
-        words = data['words']
         
     today = datetime.datetime.now()
     now = today.strftime("%Y/%m/%d %H:%M:%S")
