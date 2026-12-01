@@ -8,16 +8,27 @@
 #include <iostream>
 #include <sstream>
 #include <string>
-#include <nlohmann/json.hpp>
+#include <unordered_map>
+#include "nlohmann/json.hpp"
 
-#include "word_data.hpp"
-#include "grade_1.hpp"
-#include "grade_pre1.hpp"
-#include "grade_2.hpp"
-#include "grade_pre2.hpp"
+#ifndef WORD_DATA_DEFINED
+#define WORD_DATA_DEFINED
+struct WordData {
+    std::string creatingDate;
+    std::string updatingDate;
+    std::unordered_map<std::string, std::string> words;
+};
+#endif
+
+WordData grade_1();
+WordData grade_pre1();
+WordData grade_2();
+WordData grade_pre2();
 
 namespace fs = std::filesystem;
 using json = nlohmann::json;
+
+inline const fs::path DATA_DIR = "/usr/words";
 
 inline std::string get_current_datetime() {
     auto now = std::chrono::system_clock::now();
@@ -34,11 +45,10 @@ inline std::string get_current_datetime() {
 }
 
 inline void create_words(const std::string& grade) {
-    fs::path directory = "Datas";
-    fs::create_directories(directory);
+    fs::create_directories(DATA_DIR);
     std::string creatingDate = get_current_datetime();
 
-    fs::path file_url = directory / (grade + ".json");
+    fs::path file_url = DATA_DIR / (grade + ".json");
     WordData data;
 
     if (grade == "1q") {
@@ -55,7 +65,6 @@ inline void create_words(const std::string& grade) {
         auto words3 = grade_2().words;
         auto words4 = grade_pre2().words;
 
-        // Pythonの `words4 | words3 | words2 | words1` と同じ優先順位（後の級で上書き）
         std::unordered_map<std::string, std::string> merged_words = words4;
         for (const auto& [k, v] : words3) merged_words[k] = v;
         for (const auto& [k, v] : words2) merged_words[k] = v;
@@ -76,7 +85,7 @@ inline void create_words(const std::string& grade) {
 }
 
 inline void add_words(const std::string& grade, const std::string& new_word, const std::string& new_meaning) {
-    fs::path file_url = fs::path("Datas") / (grade + ".json");
+    fs::path file_url = DATA_DIR / (grade + ".json");
     std::ifstream in_f(file_url);
     json data;
     in_f >> data;
@@ -92,7 +101,7 @@ inline void add_words(const std::string& grade, const std::string& new_word, con
 }
 
 inline void add_command(const std::string& grade) {
-    fs::path file_url = fs::path("Datas") / (grade + ".json");
+    fs::path file_url = DATA_DIR / (grade + ".json");
     if (!fs::exists(file_url)) {
         create_words(grade);
     } else {

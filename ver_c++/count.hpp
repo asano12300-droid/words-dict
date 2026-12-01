@@ -3,13 +3,13 @@
 #include <filesystem>
 #include <fstream>
 #include <string>
-#include <nlohmann/json.hpp>
+#include "nlohmann/json.hpp"
 
 namespace fs = std::filesystem;
 using json = nlohmann::json;
 
 inline std::string count_words(const std::string& grade) {
-    fs::path file = fs::path("Datas") / (grade + ".json");
+    fs::path file = fs::path("/usr/words") / (grade + ".json");
     if (fs::exists(file)) {
         std::ifstream f(file);
         json data;

@@ -4,13 +4,13 @@
 #include <fstream>
 #include <iostream>
 #include <string>
-#include <nlohmann/json.hpp>
+#include "nlohmann/json.hpp"
 
 namespace fs = std::filesystem;
 using json = nlohmann::json;
 
 inline void search_word(const std::string& grade, const std::string& word) {
-    fs::path file_url = fs::path("Datas") / (grade + ".json");
+    fs::path file_url = fs::path("/usr/words") / (grade + ".json");
     if (fs::exists(file_url)) {
         std::ifstream f(file_url);
         json data;
