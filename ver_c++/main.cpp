@@ -1,4 +1,5 @@
 #include <exception>
+#include <filesystem>
 #include <iostream>
 #include <string>
 
@@ -8,7 +9,23 @@
 #include "list.hpp"
 #include "search.hpp"
 
+namespace fs = std::filesystem;
+
+void ensure_data_dir() {
+    fs::path dir = "/usr/words";
+    if (!fs::exists(dir)) {
+        std::error_code ec;
+        if (!fs::create_directories(dir, ec)) {
+            std::cerr << "エラー: /usr/words の作成に失敗しました (" << ec.message() << ")\n"
+                      << "初回のみ `sudo mkdir -p /usr/words && sudo chmod 777 /usr/words` を実行するか、`sudo words` で実行してください。\n";
+            throw std::runtime_error("Permission denied");
+        }
+    }
+}
+
 void command(int argc, char* argv[]) {
+    ensure_data_dir();
+
     if (argc < 3) {
         std::string grade;
         std::cout << "何級ですか？ :ex)２級 -> 2q(半角): ";
