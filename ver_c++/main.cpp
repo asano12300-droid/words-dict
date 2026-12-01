@@ -3,11 +3,11 @@
 #include <iostream>
 #include <string>
 
-#include "add.hpp"
-#include "count.hpp"
-#include "help.hpp"
-#include "list.hpp"
-#include "search.hpp"
+#include "commands/add.hpp"
+#include "commands/count.hpp"
+#include "commands/help.hpp"
+#include "commands/list.hpp"
+#include "commands/search.hpp"
 
 namespace fs = std::filesystem;
 

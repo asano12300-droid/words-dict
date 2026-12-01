@@ -7,19 +7,19 @@
 #include <unordered_map>
 
 namespace g1_ns {
-#include "grade_1.hpp"
+#include "grades/grade_1.hpp"
 }
 namespace gpre1_ns {
-#include "grade_pre1.hpp"
+#include "grades/grade_pre1.hpp"
 }
 namespace g2_ns {
-#include "grade_2.hpp"
+#include "grades/grade_2.hpp"
 }
 namespace gpre2_ns {
-#include "grade_pre2.hpp"
+#include "grades/grade_pre2.hpp"
 }
 
-#include "add.hpp"
+#include "commands/add.hpp"
 
 namespace {
 template <typename T>

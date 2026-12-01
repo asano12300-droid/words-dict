@@ -6,7 +6,7 @@ OBJS     := $(SRCS:.cpp=.o)
 
 # .deb パッケージ設定
 PKG_NAME    := words
-PKG_VERSION := 1.0.0
+PKG_VERSION := 1.3.3
 ARCH        := $(shell dpkg --print-architecture)
 PKG_DIR     := $(PKG_NAME)_$(PKG_VERSION)_$(ARCH)
 DEB_FILE    := $(PKG_DIR).deb
@@ -42,6 +42,9 @@ Description: Eiken vocabulary management CLI tool\n\
 	chmod 755 $(PKG_DIR)/DEBIAN/postinst $(PKG_DIR)/DEBIAN/postrm
 	dpkg-deb --build --root-owner-group $(PKG_DIR)
 
+	rm -r words_*_amd64
+	mkdir ../release/v$(PKG_VERSION)
+	mv words_*_amd64.deb ../release/v$(PKG_VERSION)
 # ビルドした .deb をシステムにインストール
 install: deb
 	sudo apt install -y ./$(DEB_FILE)
